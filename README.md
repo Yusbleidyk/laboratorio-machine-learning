@@ -1,6 +1,21 @@
 # laboratorio-machine-learning
 API Simple que sirve un modelo para la prevención del Churn
 
+> Este proyecto parte de una base creada originalmente por Ricardo Alanís (2022) para un ejercicio de curso. A partir de esa base, extendí el proyecto con: modularización del código en paquetes reutilizables, reentrenamiento del modelo tratando el desbalance de clases con `SMOTE`, búsqueda de hiperparámetros con `RandomizedSearchCV`, y evaluación formal con matriz de confusión y métricas de clasificación.
+
+## Resultados: modelo base vs. modelo reentrenado
+
+El dataset de churn está desbalanceado (hay muchos más clientes que NO se van que clientes que sí). El modelo base lo ignoraba por completo:
+
+| Métrica | Modelo base (`modelgeneration`) | Modelo reentrenado (SMOTE + tuning) |
+|---|---|---|
+| Accuracy | ~80% | 76.5% |
+| Recall clase churn (clientes que se van) | **7.1%** | **77.3%** |
+| Precision | n/d | 75.6% |
+| F1 Score | n/d | 76.4% |
+
+**Conclusión:** el modelo base tenía accuracy alta pero era prácticamente inútil para el objetivo real del negocio: de cada 643 clientes que efectivamente se iban (churn), solo detectaba 46 (7.1% de recall). Es el clásico error de medir solo accuracy en un dataset desbalanceado. Tras aplicar SMOTE para balancear las clases y `RandomizedSearchCV` para ajustar hiperparámetros, el recall subió a 77.3% manteniendo precision similar (75.6%), es decir, el modelo ahora sí detecta a la gran mayoría de clientes en riesgo de irse, a costa de un accuracy global levemente menor — trade-off correcto cuando el costo de NO detectar un churn es mayor que el de una falsa alarma.
+
 ## Tecnologías usadas
 This API uses a number of open source projects to work properly:
 
